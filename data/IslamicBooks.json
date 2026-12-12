@@ -1,0 +1,452 @@
+[
+  {
+    "id": "IslamicBooks-001",
+    "name": "Noorani Qaida (Medium / Big)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Noorani Qaida is a beginner's primer that teaches how to read Arabic before starting the Quran. Give your child a confident first step towards reading the Quran. Noorani Qaida builds the foundation lesson by lesson, from single Arabic letters to joined letters, vowel signs and basic Tajweed. It suits children and adults starting from the very beginning. Choose Medium or Big size and start learning today.",
+    "sizes": ["Medium", "Big"],
+    "sizePrices": {"Medium": 0, "Big": 0}
+  },
+  {
+    "id": "IslamicBooks-002",
+    "name": "Amma Para",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Amma Para is the 30th and final part of the Holy Quran, filled with short surahs that are often recited in daily prayers. It is a natural place for children and new readers to begin reading and memorising. Light and easy to carry, it is ideal for home, class and gifting."
+  },
+  {
+    "id": "IslamicBooks-003",
+    "name": "Surah Yaseen (Thick Art Paper)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Surah Yaseen is the 36th surah of the Quran, with 83 verses that speak about the message of the Prophets, the signs of Allah and life after death. A Surah Yaseen made to feel special. Printed on thick art paper, its pages are smooth and sturdy enough for frequent reading. It is a beautiful choice for your home and a thoughtful gift for family gatherings and special occasions."
+  },
+  {
+    "id": "IslamicBooks-004",
+    "name": "Surah Yaseen (Plastic Pocket Size)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Surah Yaseen is the 36th surah of the Quran, with 83 verses that speak about the message of the Prophets, the signs of Allah and life after death. Take Surah Yaseen with you everywhere. This plastic pocket edition is compact and helps guard the pages against moisture and wear. It slips easily into a pocket, handbag or car, ready whenever you wish to recite."
+  },
+  {
+    "id": "IslamicBooks-005",
+    "name": "Quran No. 3",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Quran No. 3 is a complete copy of the Holy Quran, with all 30 paras and 114 surahs. Choose the Quran No. 3 that suits you best. Pick Sada for simple everyday reading, Art Paper for smooth and lasting pages, or Colour Coded Art Paper for Tajweed guidance while you recite. A popular choice for homes, students and gifting.",
+    "sizes": ["Sada", "Art Paper", "Colour Coded Art Paper"],
+    "sizePrices": {"Sada": 0, "Art Paper": 0, "Colour Coded Art Paper": 0}
+  },
+  {
+    "id": "IslamicBooks-006",
+    "name": "Loose Para - Huda",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "A para is one of the 30 equal parts of the Holy Quran. Get just the para you need. Choose from the 1st to the 5th Para of the Holy Quran in this Huda edition, each as a separate, light booklet. Perfect for students working through the early paras and for replacing a single copy.",
+    "sizes": ["1st Para", "2nd Para", "3rd Para", "4th Para", "5th Para"],
+    "sizePrices": {"1st Para": 0, "2nd Para": 0, "3rd Para": 0, "4th Para": 0, "5th Para": 0}
+  },
+  {
+    "id": "IslamicBooks-007",
+    "name": "Quran No. 23",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Quran No. 23 is a complete copy of the Holy Quran, with all 30 paras and 114 surahs. Quran No. 23 comes in three choices to match your need and budget: Sada, Art Paper and Colour Coded Art Paper. Whether you want a simple daily copy or colour guidance for Tajweed, there is one for you. A fine companion for regular tilawat.",
+    "sizes": ["Sada", "Art Paper", "Colour Coded Art Paper"],
+    "sizePrices": {"Sada": 0, "Art Paper": 0, "Colour Coded Art Paper": 0}
+  },
+  {
+    "id": "IslamicBooks-008",
+    "name": "Quran No. 123",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Quran No. 123 is a complete copy of the Holy Quran, with all 30 paras and 114 surahs. Find your ideal copy of Quran No. 123. Choose Sada for simplicity, Art Paper for a richer page, or Colour Coded Art Paper to support correct recitation. Suitable for your own reading, for children learning Tajweed and for gifting.",
+    "sizes": ["Sada", "Art Paper", "Colour Coded Art Paper"],
+    "sizePrices": {"Sada": 0, "Art Paper": 0, "Colour Coded Art Paper": 0}
+  },
+  {
+    "id": "IslamicBooks-009",
+    "name": "30 Para Set No. 550",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "A 30 Para Set is the complete Quran printed as 30 separate booklets, one for each para. Set No. 550 lets several people recite together and complete a Khatm with ease. Available in Sada and Art Paper editions, it is ideal for homes, masjids, madrasas and family gatherings.",
+    "sizes": ["Sada", "Art Paper"],
+    "sizePrices": {"Sada": 0, "Art Paper": 0}
+  },
+  {
+    "id": "IslamicBooks-010",
+    "name": "Yassarnal Quran - Huda",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Yassarnal Quran is a reading primer that takes learners from Arabic letters and sounds to reading Quranic words. Ready to move from letters to real words? Yassarnal Quran guides beginners through short, step-by-step lessons that improve pronunciation and reading fluency. Practising a little every day helps learners prepare to read the Quran with confidence. A useful book for home, madrasa and Quran classes."
+  },
+  {
+    "id": "IslamicBooks-011",
+    "name": "Manzil",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Manzil is a small book of selected verses and short surahs taken from different parts of the Quran. Keep a collection of selected Quranic verses close at hand. Manzil brings together ayahs and short surahs that many Muslims recite for seeking Allah's protection and peace of mind. Having them in one book saves you searching through the Quran. Keep a copy at home, in your bag or in the car."
+  },
+  {
+    "id": "IslamicBooks-012",
+    "name": "40 Rabbana (Pocket Size)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Carry the Quran's beautiful duas wherever you go. This pocket-size book gathers 40 supplications beginning with \"Rabbana\" (Our Lord), asking for guidance, forgiveness, mercy and goodness. Read them after prayer, while travelling or in any spare moment. Small in size and a lovely gift."
+  },
+  {
+    "id": "IslamicBooks-013",
+    "name": "English Quran - Huda (Roman)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "This is an edition of the Holy Quran in Roman (English) letters. Cannot read Arabic script yet? This Huda Quran in Roman English lets you read in familiar English letters, making a helpful start while you continue learning Arabic. Ideal for youngsters, working adults and new Muslims who want to stay connected with the Quran."
+  },
+  {
+    "id": "IslamicBooks-014",
+    "name": "Surah Yaseen (Big)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Surah Yaseen is the 36th surah of the Quran, with 83 verses that speak about the message of the Prophets, the signs of Allah and life after death. Recite Surah Yaseen comfortably with this big-size edition. The larger format is easier on the eyes, making it a caring choice for parents and grandparents. Keep it at home for regular recitation and family gatherings."
+  },
+  {
+    "id": "IslamicBooks-015",
+    "name": "24 Suratein (Sada)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "This book contains 24 selected surahs from the Holy Quran, bound together separately for quick and regular recitation. Read your regular surahs without turning through the full Quran. A helpful companion for daily recitation, for elders and for gifting to friends and relatives."
+  },
+  {
+    "id": "IslamicBooks-016",
+    "name": "Hisnul Muslim",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Hisnul Muslim (Fortress of the Muslim), compiled by Sa'id al-Qahtani, is one of the best-known books of dua and dhikr. Its supplications from the Quran and Sunnah are arranged by occasion, so you can quickly find the one you need. A thoughtful companion and gift for every Muslim."
+  },
+  {
+    "id": "IslamicBooks-017",
+    "name": "Masnoon Duain (Sada)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Masnoon duas are the supplications that Prophet Muhammad ﷺ taught for daily life. A simple, easy-to-use collection of Masnoon duas for everyday life. Learn what to say when waking, eating, leaving home, travelling and sleeping. Clear and practical, it is a good choice for children, students and classes. Buy one for each member of the family."
+  },
+  {
+    "id": "IslamicBooks-018",
+    "name": "Quran No. 81",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Quran No. 81 is a complete copy of the Holy Quran, with all 30 paras and 114 surahs. Quran No. 81 offers a choice of Sada or Art Paper. Pick the edition that fits your budget and the way you read. A practical copy for daily recitation at home, in the masjid or in madrasa.",
+    "sizes": ["Sada", "Art Paper"],
+    "sizePrices": {"Sada": 0, "Art Paper": 0}
+  },
+  {
+    "id": "IslamicBooks-019",
+    "name": "Pakistani Panj Surah (Sada)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "A Panj Surah is a small book of selected surahs that are often recited, such as Yaseen, Ar-Rahman, Al-Waqiah and Al-Mulk. A simple Pakistani Panj Surah that keeps five well-loved surahs together for easy daily recitation. No searching through pages, just open and read. Ideal for elders, for keeping in your bag and for gifting in numbers at family occasions."
+  },
+  {
+    "id": "IslamicBooks-020",
+    "name": "Nisab-e-Deeniyat",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Nisab-e-Deeniyat is a syllabus book of basic Islamic studies. Build a strong base in Islamic knowledge with Nisab-e-Deeniyat. This course book presents essential lessons on faith, worship, manners and duas in an organised way. Well suited to children, maktab classes and home study."
+  },
+  {
+    "id": "IslamicBooks-021",
+    "name": "Asan Deeniyat Awwal (Part 1)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Deeniyat means the basic teachings of Islam that every Muslim child learns. Start Islamic learning the easy way. Asan Deeniyat Awwal, the first book, introduces children and beginners to basic beliefs, duas and good manners in simple lessons. A good choice for parents and teachers laying a child's foundation."
+  },
+  {
+    "id": "IslamicBooks-022",
+    "name": "Masnoon Duain",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Masnoon duas are the supplications that Prophet Muhammad ﷺ taught for daily life. Make remembrance of Allah part of your whole day. Masnoon Duain brings together supplications for everyday moments such as waking, eating, travelling, entering the home and sleeping. It is a simple way for children and adults to learn duas and practise them daily."
+  },
+  {
+    "id": "IslamicBooks-023",
+    "name": "Deen o Duniya ki Bhalai",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Deen o Duniya ki Bhalai is an Islamic guidance book about living well in matters of faith and everyday life. Seek the good of both this world and the hereafter. Deen o Duniya ki Bhalai is a helpful book for anyone who wants to bring faith into daily life, with guidance to read, reflect on and practise. A worthwhile addition to your family's bookshelf."
+  },
+  {
+    "id": "IslamicBooks-024",
+    "name": "Quran No. 23 - Huda",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Huda Quran No. 23 is a complete copy of the Holy Quran, with all 30 paras and 114 surahs. Bring home a Huda edition of Quran No. 23 for your daily tilawat. A personal copy makes it easier to set a regular time for recitation and build a lasting habit. Suitable for home, masjid and madrasa, and a meaningful gift for someone you love."
+  },
+  {
+    "id": "IslamicBooks-025",
+    "name": "Quran No. 123 - Huda (Sada)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Huda Quran No. 123 (Sada) is a complete copy of the Holy Quran, with all 30 paras and 114 surahs, in a plain edition. A simple and uncluttered Quran for focused recitation. This Huda edition of Quran No. 123 (Sada) presents the Arabic text plainly, so your attention stays on reading. A practical choice for daily tilawat, for students and for placing in a masjid or madrasa."
+  },
+  {
+    "id": "IslamicBooks-026",
+    "name": "Quran No. 126",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Quran No. 126 is a complete copy of the Holy Quran, with all 30 paras and 114 surahs. Quran No. 126 is available in Sada and Art Paper editions. Choose the simple copy for everyday use, or art paper for smoother, longer-lasting pages. Keep one at home and make daily recitation a family habit.",
+    "sizes": ["Sada", "Art Paper"],
+    "sizePrices": {"Sada": 0, "Art Paper": 0}
+  },
+  {
+    "id": "IslamicBooks-027",
+    "name": "Quran No. 119 (Art Paper)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Quran No. 119 is a complete copy of the Holy Quran, with all 30 paras and 114 surahs. Enjoy your tilawat with Quran No. 119 on art paper. The smooth pages give a clean, pleasant reading experience and stand up well to regular use. A handsome copy for your home and a graceful present for weddings and special occasions."
+  },
+  {
+    "id": "IslamicBooks-028",
+    "name": "30 Para Set No. W87 (Art Paper)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "A 30 Para Set is the complete Quran printed as 30 separate booklets, one for each para. This 30 Para Set No. W87 gives you each para as a separate booklet on smooth art paper. Light to hold and easy to share, it is perfect for group recitation and Khatm-e-Quran at home or in the masjid."
+  },
+  {
+    "id": "IslamicBooks-029",
+    "name": "Majmua-e-Wazaif",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Wazaif are duas, surahs and words of remembrance that are recited regularly. Keep your daily wazaif in one place. Majmua-e-Wazaif gathers selected surahs, duas and azkar for regular recitation, so you can build a steady routine of remembrance. Available in Sada and Art Paper editions.",
+    "sizes": ["Sada", "Art Paper"],
+    "sizePrices": {"Sada": 0, "Art Paper": 0}
+  },
+  {
+    "id": "IslamicBooks-030",
+    "name": "26 Suratein (Sada)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "This book contains 26 selected surahs from the Holy Quran, bound together separately for quick and regular recitation. It is handy for daily tilawat at home, during travel or after prayers. A simple, useful gift that the whole family can share."
+  },
+  {
+    "id": "IslamicBooks-031",
+    "name": "Ashrafi Taleem",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Ashrafi Taleem is an Islamic study book for beginners. Ashrafi Taleem presents basic religious lessons in an easy, step-by-step way for young learners and beginners. Use it at home, in maktab or in weekend classes to help your child grow in knowledge and practice."
+  },
+  {
+    "id": "IslamicBooks-032",
+    "name": "30 Para Set No. 1111",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "A 30 Para Set is the complete Quran printed as 30 separate booklets, one for each para. Complete the Quran together with 30 Para Set No. 1111. Each reader can take a para, making family and community Khatm simple. Choose Sada for everyday use or Art Paper for finer pages. Also a valuable gift for a masjid or madrasa.",
+    "sizes": ["Sada", "Art Paper"],
+    "sizePrices": {"Sada": 0, "Art Paper": 0}
+  },
+  {
+    "id": "IslamicBooks-033",
+    "name": "Panj Para Set - Minar",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "A Panj Para Set is the complete Quran divided into separate volumes, traditionally with five paras in each. The Minar Panj Para Set makes recitation convenient by dividing the Quran into handy volumes. Available in Sada and Art Paper editions, it is easy to hold and helpful for elders, students and family recitation.",
+    "sizes": ["Sada", "Art Paper"],
+    "sizePrices": {"Sada": 0, "Art Paper": 0}
+  },
+  {
+    "id": "IslamicBooks-034",
+    "name": "Quran No. 126 - Huda",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Huda Quran No. 126 is a complete copy of the Holy Quran, with all 30 paras and 114 surahs. Make daily recitation a part of your home with the Huda edition of Quran No. 126. It is a dependable copy for personal reading, family learning and Quran classes. It also makes a respectful gift for weddings, new homes and special occasions."
+  },
+  {
+    "id": "IslamicBooks-035",
+    "name": "Fazail-e-Amaal",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "A much-loved book read in homes and masjids around the world. Fazail-e-Amaal by Maulana Muhammad Zakariya explains the virtues of the Quran, salah, dhikr and other good deeds, encouraging readers to practise them. Read a few pages together as a family. Available as Part 1 and Part 2.",
+    "sizes": ["Part 1", "Part 2"],
+    "sizePrices": {"Part 1": 0, "Part 2": 0}
+  },
+  {
+    "id": "IslamicBooks-036",
+    "name": "Tameer-e-Adab",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Tameer-e-Adab is an educational book for young learners. Good learning goes hand in hand with good manners. Tameer-e-Adab is a study book that helps young learners develop their reading and adab. A useful pick for students, teachers and parents who care about character."
+  },
+  {
+    "id": "IslamicBooks-037",
+    "name": "Quran ul Mubeen - Huda",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Quran ul Mubeen from Huda is a complete copy of the Holy Quran, with all 30 paras and 114 surahs. Quran ul Mubeen, meaning \"the Clear Quran\", is a Huda edition made for your regular recitation. Keep it within reach and return to it every day. A fine choice for your own home or as a gift that will be remembered."
+  },
+  {
+    "id": "IslamicBooks-038",
+    "name": "Pakistani Panj Surah - English (Roman)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "A Panj Surah is a small book of selected surahs that are often recited, such as Yaseen, Ar-Rahman, Al-Waqiah and Al-Mulk. Five well-loved surahs, gathered in one handy book. This Pakistani Panj Surah with Roman script helps you recite even if you are not yet comfortable with Arabic letters. Keep it nearby for morning, evening or any quiet moment of tilawat."
+  },
+  {
+    "id": "IslamicBooks-039",
+    "name": "Quran No. 622",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Quran No. 622 is a complete copy of the Holy Quran, with all 30 paras and 114 surahs. Quran No. 622 is available in Sada and Art Paper editions. Choose a simple copy for daily use or art paper for a finer feel. Either one makes a meaningful addition to your home or a gift with lasting value.",
+    "sizes": ["Sada", "Art Paper"],
+    "sizePrices": {"Sada": 0, "Art Paper": 0}
+  },
+  {
+    "id": "IslamicBooks-040",
+    "name": "Quran Maududi",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "This is the Holy Quran with the translation of Maulana Maududi. Go beyond recitation and understand the message. This Quran carries the translation by Maulana Syed Abul A'la Maududi, known for its flowing, readable style that helps readers follow the meaning with ease. A valuable copy for students, families and anyone who wants to reflect on the Quran."
+  },
+  {
+    "id": "IslamicBooks-041",
+    "name": "Panj Para Set - Huda",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "A Panj Para Set is the complete Quran divided into separate volumes, traditionally with five paras in each. Read the Quran in comfortable, manageable portions. This Huda Panj Para Set divides the text into separate volumes that are lighter to hold than a single large copy. Handy for daily reading, for elders and for family members who wish to recite at the same time."
+  },
+  {
+    "id": "IslamicBooks-042",
+    "name": "Qasas-ul-Anbiya - English (Roman)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Qasas-ul-Anbiya means \"Stories of the Prophets\" and is a book about the Prophets mentioned in Islam. Discover the inspiring lives of the Prophets, peace be upon them. Qasas-ul-Anbiya presents their stories, trials and patience, with lessons for today. Written in Roman script, it is easy for those who do not read Urdu or Arabic script. Perfect for family reading time."
+  },
+  {
+    "id": "IslamicBooks-043",
+    "name": "Al-Quran-ul-Kareem - Junagarhi",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "This is the Holy Quran with an Urdu translation. Understand what you recite. Al-Quran-ul-Kareem with the Urdu translation of Maulana Muhammad Junagarhi is widely read for its clear, direct rendering close to the Arabic meaning. A dependable copy for personal study, family reading and gifting."
+  },
+  {
+    "id": "IslamicBooks-044",
+    "name": "5 Minute ka Madrasa - English (Roman)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "5 Minute ka Madrasa is a book of short daily lessons on Islamic knowledge. Just five minutes a day can grow your knowledge of Deen. 5 Minute ka Madrasa offers short, easy lessons that fit into even the busiest schedule. Written in Roman script, it is great for reading aloud after dinner or before bed with your children."
+  },
+  {
+    "id": "IslamicBooks-045",
+    "name": "Quran No. 522 (Sada)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Quran No. 522 is a complete copy of the Holy Quran, with all 30 paras and 114 surahs. Keep your recitation simple with Quran No. 522 (Sada). The plain presentation lets you focus fully on the words as you read. A sensible choice for daily tilawat and for donating to a masjid or madrasa."
+  },
+  {
+    "id": "IslamicBooks-046",
+    "name": "Telugu Quran - Huda",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "This is the Holy Quran with its meaning translated into Telugu. Understand the Quran in your mother tongue. This Huda Telugu Quran helps Telugu readers follow the meaning of Allah's words clearly. A wonderful book for the family, for new learners and for gifting to Telugu-speaking friends who wish to know the Quran."
+  },
+  {
+    "id": "IslamicBooks-047",
+    "name": "Divya Quran",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Divya Quran is a translated edition of the Holy Quran. Read and understand the Quran in an Indian language with Divya Quran. The translation helps you follow the meaning and reflect on its message at your own pace. A thoughtful choice for your home or for anyone curious to learn what the Quran says."
+  },
+  {
+    "id": "IslamicBooks-048",
+    "name": "Quran No. 22 (Sada)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Quran No. 22 is a complete copy of the Holy Quran, with all 30 paras and 114 surahs. Quran No. 22 (Sada) is a straightforward copy for regular reading. It is a good option for students, for an extra copy at home or for giving as sadaqah to a masjid or madrasa. Add it to your order today."
+  },
+  {
+    "id": "IslamicBooks-049",
+    "name": "Quran - Hafiz Nazar Ahmad",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "This is the Holy Quran with an easy Urdu translation. Learn the meaning of the Quran step by step. This edition carries the easy Urdu translation by Hafiz Nazar Ahmad, valued by students for helping them connect the Arabic words with their meanings. A great aid for anyone beginning to understand what they recite."
+  },
+  {
+    "id": "IslamicBooks-050",
+    "name": "Irfan-ul-Quran - Dr. Tahir-ul-Qadri",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Irfan-ul-Quran is a translation of the Holy Quran. Irfan-ul-Quran by Dr. Muhammad Tahir-ul-Qadri offers a translation in contemporary language that aims to make the meaning clear without needing constant reference to commentary. A rewarding read for those who want to understand and reflect on the Quran."
+  },
+  {
+    "id": "IslamicBooks-051",
+    "name": "Tohfa-e-Dulhan",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Tohfa-e-Dulhan, meaning \"a gift for the bride\", is an Islamic advice book for women entering married life. Looking for a wedding gift with real meaning? Tohfa-e-Dulhan offers Islamic advice for a new bride on married life, manners, home and family relationships. A caring present from parents, sisters and friends as she begins a new chapter."
+  },
+  {
+    "id": "IslamicBooks-052",
+    "name": "Quran ul Mubeen - Colour Coded (Art Paper)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "This is a complete copy of the Holy Quran, with all 30 paras and 114 surahs, with Tajweed colour coding. Let colour guide your recitation. This colour-coded Quran ul Mubeen highlights Tajweed rules, helping you notice where pronunciation needs care as you read. Printed on art paper for a rich, smooth page, it is an excellent choice for learners and a special gift."
+  },
+  {
+    "id": "IslamicBooks-053",
+    "name": "Asan Tarjuma Quran (3 Volumes)",
+    "category": "Islamic Books",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "This is a translation of the complete Holy Quran, divided into 3 volumes. Understand the whole Quran at a comfortable pace. This Asan Tarjuma Quran comes as a 3-volume set, with an easy translation for everyday readers. Separate volumes are lighter to hold and simpler to study. An excellent set for families, students and study circles."
+  }
+]

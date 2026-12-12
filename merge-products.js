@@ -11,7 +11,7 @@
 
    Run it from your project folder:   node merge-products.js
    ===================================================================== */
-const fs = require('fs');
+const fs = require('fs'); 
 const path = require('path');
 
 const DATA_DIR = path.join(__dirname, 'data');
@@ -26,7 +26,9 @@ const REQUIRED = ['id', 'name', 'category', 'price', 'image'];
    --------------------------------------------------------------------- */
 const CATEGORY_ORDER = [
   'Legacy Attars',
-  'Miswak'
+  'Islamic Books',
+  'Miswak',
+  'Test'
 ];
 
 if (!fs.existsSync(DATA_DIR)) {
