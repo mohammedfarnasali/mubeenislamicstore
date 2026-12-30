@@ -27,6 +27,7 @@ const REQUIRED = ['id', 'name', 'category', 'price', 'image'];
 const CATEGORY_ORDER = [
   'Legacy Attars',
   'Islamic Books',
+  'Prayer Mat-Cap',
   'Miswak',
   'Test'
 ];

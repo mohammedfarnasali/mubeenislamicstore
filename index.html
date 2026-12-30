@@ -81,6 +81,9 @@
   #bannerViewport.dragging { cursor: grabbing; }
   .banner-dot { transition: all .25s ease; }
 
+  /* ADDED: success popup scrolls on small screens */
+  #successModal > div { max-height: calc(100vh - 24px); overflow-y: auto; }
+
   @media (prefers-reduced-motion: reduce) {
     * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
   }
@@ -317,7 +320,7 @@
     <div class="rounded-xl bg-emerald-100 px-4 py-3 mb-4 text-center">
       <p class="text-sm font-semibold text-emerald-900">Stay connected with us</p>
       <p class="text-xs text-ink-soft mt-0.5 mb-3">Join our WhatsApp group for our latest products and updates, and visit our shop to see them in person.</p>
-      <a href="https://chat.whatsapp.com/YOUR_GROUP_INVITE_CODE" target="_blank" rel="noopener noreferrer"
+      <a href="https://chat.whatsapp.com/DeqHB2x2vvuCWf7aIB2UsO?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener noreferrer"
          class="flex items-center justify-center rounded-full bg-emerald-700 text-white text-sm font-semibold py-2.5 hover:bg-emerald-600 transition-colors">
         Join our WhatsApp Group
       </a>
@@ -326,6 +329,8 @@
          class="inline-block text-xs text-emerald-700 font-semibold underline mt-2">Get shop directions</a>
     </div>
 
+    <!-- ADDED: download the order slip -->
+    <button type="button" id="downloadSlip" class="hidden w-full rounded-full border border-emerald-900 text-emerald-900 font-semibold py-3 mb-2">Download slip</button>
     <button id="closeSuccess" class="w-full rounded-full bg-emerald-900 text-cream font-semibold py-3">Continue Shopping</button>
   </div>
 </div>
@@ -1272,8 +1277,17 @@
     const notes = document.getElementById('custNotes').value.trim();
 
     // CHANGED (TASK 2): a clickable product link is added below each product line
-    const orderLines = items.map(({ product, qty, size }) =>
-      `• ${product.name}${size ? ' (Size: ' + size + ')' : ''}  ×${qty}  —  ${formatPrice(product.price * qty)}\n  Link: ${location.origin}/api/p?id=${encodeURIComponent(product.id)}`
+    // CHANGED: all sizes of one product are listed together, with ONE link below them
+    const byProduct = new Map();
+    items.forEach(item => {
+      const id = item.product.id;
+      if (!byProduct.has(id)) byProduct.set(id, []);
+      byProduct.get(id).push(item);
+    });
+    const orderLines = [...byProduct].map(([id, lines]) =>
+      lines.map(({ product, qty, size }) =>
+        `• ${product.name}${size ? ' (Size: ' + size + ')' : ''}  ×${qty}  —  ${formatPrice(product.price * qty)}`
+      ).join('\n') + `\n  Link: ${location.origin}/?product=${encodeURIComponent(id)}`
     ).join('\n');
 
     const orderSummary =
@@ -1293,7 +1307,8 @@ Order Total: ${formatPrice(subtotal)}`;
     // This must happen synchronously (before any "await") so browsers don't
     // block it as a popup — it's tied directly to the customer's click.
     if (WHATSAPP_NUMBER && WHATSAPP_NUMBER !== 'YOUR_WHATSAPP_NUMBER_HERE') {
-      const waText = encodeURIComponent(orderSummary);
+      // ADDED: a link that rebuilds this order's PDF slip (WhatsApp message only)
+      const waText = encodeURIComponent(orderSummary + '\n\nGet PDF slip:\n' + makeSlipLink({ name, phone, address, notes, items }));
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`, '_blank');
     }
 
@@ -1320,8 +1335,10 @@ Order Total: ${formatPrice(subtotal)}`;
 
       if (result.success) {
         // ADDED: build the order slip before the cart is cleared
+        lastOrderPdf = null; // ADDED: never offer an older order's slip
         try { handleOrderPdf({ name, phone, address, notes, items, subtotal, orderSummary }); }
         catch (pdfErr) { console.error('PDF failed', pdfErr); }
+        document.getElementById('downloadSlip').classList.toggle('hidden', !lastOrderPdf); // ADDED
         cart = {};
         saveCart();
         updateCartUI();
@@ -1359,14 +1376,14 @@ Order Total: ${formatPrice(subtotal)}`;
     return 'Rs. ' + Number(n).toLocaleString('en-IN');
   }
 
-  function buildOrderPDF({ name, phone, address, notes, items, subtotal }) {
+  function buildOrderPDF({ name, phone, address, notes, items, subtotal, date }) {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit: 'mm', format: 'a4' });
     const W = doc.internal.pageSize.getWidth();
     const H = doc.internal.pageSize.getHeight();
     const M = 15;
     const pad = n => String(n).padStart(2, '0');
-    const d = new Date();
+    const d = date ? new Date(date) : new Date();
     const stamp = `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}  ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     let y = 41;
 
@@ -1435,6 +1452,11 @@ Order Total: ${formatPrice(subtotal)}`;
     doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
     doc.text('Order Total', colRate, y, { align: 'right' });
     doc.text(pdfMoney(subtotal), colAmt, y, { align: 'right' });
+    // ADDED: payment status
+    y += 7;
+    doc.setTextColor(185, 28, 28);
+    doc.text('Payment Status: NOT PAID', colAmt, y, { align: 'right' });
+    doc.setTextColor(43, 38, 32);
     y += 14;
 
     // Shop address
@@ -1485,6 +1507,71 @@ Order Total: ${formatPrice(subtotal)}`;
     } catch (e) { console.error('Could not send PDF to shop', e); }
   }
 
+  // ADDED: Download slip button
+  document.getElementById('downloadSlip').addEventListener('click', () => {
+    if (!lastOrderPdf) return;
+    const url = URL.createObjectURL(lastOrderPdf.blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = lastOrderPdf.fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  });
+
+  /* ---------------- ADDED: PDF slip link ----------------
+     The order details travel inside the link (after #), so nothing is stored on a server. */
+  function makeSlipLink({ name, phone, address, notes, items }) {
+    const data = { n: name, p: phone, a: address, o: notes, t: Date.now(),
+      i: items.map(({ product, qty, size }) => [product.name, size, qty, product.price]) };
+    let bin = '';
+    new TextEncoder().encode(JSON.stringify(data)).forEach(b => { bin += String.fromCharCode(b); });
+    const code = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return `${location.origin}${location.pathname}#slip=${code}&v=1`;
+  }
+  function readSlipLink() {
+    const m = location.hash.match(/^#slip=([A-Za-z0-9_-]+)/);
+    if (!m) return null;
+    const bin = atob(m[1].replace(/-/g, '+').replace(/_/g, '/'));
+    const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+    const items = data.i.map(([name, size, qty, price]) =>
+      ({ product: { name: String(name), price: Number(price) }, size: String(size || ''), qty: Number(qty) }));
+    const subtotal = items.reduce((sum, x) => sum + x.product.price * x.qty, 0);
+    return { name: String(data.n), phone: String(data.p), address: String(data.a),
+             notes: String(data.o || ''), date: Number(data.t), items, subtotal };
+  }
+  function showSlipLink() {
+    if (location.hash.indexOf('#slip=') !== 0 || document.getElementById('slipView')) return;
+    let order = null;
+    try { order = readSlipLink(); } catch (e) { console.error('Bad slip link', e); }
+    const box = document.createElement('div');
+    box.id = 'slipView';
+    box.className = 'fixed inset-0 z-[70] flex items-center justify-center bg-ink/60 px-4';
+    box.innerHTML = `<div class="bg-cream rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center">
+        <h3 class="font-display text-xl text-emerald-900 mb-2">Order Slip</h3>
+        <p data-info class="text-sm text-ink-soft mb-4 whitespace-pre-line"></p>
+        <button type="button" data-get class="w-full rounded-full bg-emerald-900 text-cream font-semibold py-3 mb-2">Download PDF slip</button>
+        <button type="button" data-close class="w-full rounded-full border border-emerald-900 text-emerald-900 font-semibold py-3">Close</button>
+      </div>`;
+    const get = box.querySelector('[data-get]');
+    box.querySelector('[data-info]').textContent = order
+      ? `${order.name}\nTotal: ${formatPrice(order.subtotal)}`
+      : 'This slip link is incomplete or damaged.';
+    if (!order) get.classList.add('hidden');
+    get.addEventListener('click', () => {
+      if (!window.jspdf) { showToast('Please check your internet and try again'); return; }
+      buildOrderPDF(order).save(`order-slip-${order.date}.pdf`);
+    });
+    box.querySelector('[data-close]').addEventListener('click', () => {
+      history.replaceState(null, '', location.pathname);
+      box.remove();
+    });
+    document.body.appendChild(box);
+  }
+  window.addEventListener('hashchange', showSlipLink);
+  showSlipLink();
+
   el.closeSuccess.addEventListener('click', () => {
     el.successModal.classList.add('hidden');
     el.successModal.classList.remove('flex');
@@ -1510,5 +1597,138 @@ Keep the text clear of the product, and check that it all looks right before giv
 
 </script>
 <script src="enhancements.js"></script>
+
+<!-- ============ ADDED: PRODUCT QUERY CHAT (start) ============ -->
+<style>
+  /* z-index stays below the cart drawer (50), product popup (55) and success popup (60) */
+  #mq-fab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:45;width:58px;height:58px;border-radius:50%;background:#0F3D2E;color:#FBF7EF;border:2px solid #C6A15B;display:grid;place-items:center;box-shadow:0 8px 24px -6px rgba(15,61,46,.5);cursor:pointer}
+  #mq-panel{position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:48;width:360px;max-height:calc(100vh - 110px);overflow-y:auto;background:#FBF7EF;border:1px solid #C6A15B;border-radius:18px;box-shadow:0 20px 50px -12px rgba(15,61,46,.45)}
+  #mq-panel[hidden],#mq-shade{display:none}
+  #mq-head{position:sticky;top:0;display:flex;justify-content:space-between;gap:12px;padding:14px 16px;background:#0F3D2E;color:#FBF7EF}
+  #mq-title{font-weight:700;font-size:16px;line-height:1.35}
+  #mq-store{font-size:12px;color:#DDBD82;margin-top:2px}
+  #mq-close{flex:none;width:32px;height:32px;font-size:26px;line-height:1;color:#FBF7EF}
+  #mq-form{padding:14px 16px 16px}
+  #mq-msg{background:#fff;border-radius:12px;padding:12px;font-size:13px;line-height:1.55;color:#0F3D2E;margin-bottom:12px}
+  #mq-form label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+  #mq-form input,#mq-form textarea{width:100%;border:1px solid #DDD3BC;border-radius:10px;background:#fff;padding:10px 12px;font-size:16px}
+  #mq-form .mq-err{display:block;min-height:16px;margin:2px 0 6px;font-size:12px;color:#DC2626}
+  #mq-send{width:100%;border-radius:999px;background:#0F3D2E;color:#FBF7EF;font-weight:600;padding:12px}
+  #mq-note{margin-top:8px;text-align:center;font-size:12px;color:#6B6154}
+  @media (max-width:1023px){
+    /* move the button above the "View Cart" bar when the cart has items */
+    #mobileBar:not(.hidden) ~ #mq-fab{bottom:calc(96px + env(safe-area-inset-bottom))}
+  }
+  @media (max-width:639px), (max-height:500px) and (max-width:1023px){
+    #mq-panel{left:0;right:0;bottom:0;width:100%;max-height:88vh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+    #mq-shade.mq-on{display:block;position:fixed;inset:0;z-index:47;background:rgba(43,38,32,.45)}
+  }
+</style>
+
+<button type="button" id="mq-fab" aria-label="Can't find a product or any query?" aria-expanded="false" aria-controls="mq-panel">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+<div id="mq-shade"></div>
+<div id="mq-panel" role="dialog" aria-labelledby="mq-title" hidden>
+  <div id="mq-head">
+    <div>
+      <div id="mq-title">Can't find a product or any query?</div>
+      <div id="mq-store">Mubeen Islamic Store</div>
+    </div>
+    <button type="button" id="mq-close" aria-label="Close">&times;</button>
+  </div>
+  <form id="mq-form" novalidate>
+    <p id="mq-msg">Our shop has more than what you see online! It may not be listed here, but we may have it in our shop. Tell us what you need and we will connect with you shortly.</p>
+    <label for="mq-name">Name</label>
+    <input id="mq-name" type="text" autocomplete="name" placeholder="Your name" />
+    <span class="mq-err"></span>
+    <label for="mq-mobile">Mobile number</label>
+    <input id="mq-mobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" />
+    <span class="mq-err"></span>
+    <label for="mq-product">Product needed</label>
+    <textarea id="mq-product" rows="3" placeholder="Which product do you need?"></textarea>
+    <span class="mq-err"></span>
+    <button type="submit" id="mq-send">Send on WhatsApp</button>
+    <p id="mq-note">WhatsApp will open. Please press Send there.</p>
+  </form>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var NUMBER = "918008110796"; // same WhatsApp number your orders go to
+  var $ = function (id) { return document.getElementById(id); };
+  var fab = $('mq-fab'), panel = $('mq-panel'), shade = $('mq-shade'), form = $('mq-form');
+  var name = $('mq-name'), mobile = $('mq-mobile'), product = $('mq-product');
+  var oldOverflow = '', locked = false;
+
+  function isPhone() { return window.matchMedia('(max-width:639px), (max-height:500px) and (max-width:1023px)').matches; }
+
+  // keeps the bottom sheet above the mobile keyboard
+  function fit() {
+    var vv = window.visualViewport;
+    if (!vv || panel.hidden || !isPhone()) { panel.style.bottom = ''; panel.style.maxHeight = ''; return; }
+    panel.style.bottom = Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + 'px';
+    panel.style.maxHeight = (vv.height - 12) + 'px';
+  }
+  function open() {
+    panel.hidden = false;
+    shade.classList.add('mq-on');
+    fab.setAttribute('aria-expanded', 'true');
+    if (isPhone()) { oldOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden'; locked = true; }
+    else name.focus();
+    fit();
+  }
+  function close() {
+    panel.hidden = true;
+    shade.classList.remove('mq-on');
+    fab.setAttribute('aria-expanded', 'false');
+    if (locked) { document.body.style.overflow = oldOverflow; locked = false; }
+    fit();
+  }
+  function check(field, ok, message) {
+    field.nextElementSibling.textContent = ok ? '' : message;
+    field.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    return ok;
+  }
+
+  // close when the customer clicks or taps anywhere outside the chat
+  var startedOutside = false;
+  function outside(t) { return !panel.contains(t) && !fab.contains(t); }
+  document.addEventListener('pointerdown', function (e) { startedOutside = outside(e.target); }, true);
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && startedOutside && outside(e.target)) close();
+  }, true);
+
+  fab.addEventListener('click', function () { if (panel.hidden) open(); else close(); });
+  $('mq-close').addEventListener('click', close);
+  shade.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fit);
+    window.visualViewport.addEventListener('scroll', fit);
+  }
+  mobile.addEventListener('input', function () {
+    var d = mobile.value.replace(/\D/g, '');
+    if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); // autofill with +91
+    mobile.value = d.slice(0, 10);
+  });
+  form.addEventListener('input', function (e) { check(e.target, true, ''); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = name.value.trim(), m = mobile.value.trim(), p = product.value.trim();
+    var a = check(name, !!n, 'Please enter your name.');
+    var b = check(mobile, /^[6-9]\d{9}$/.test(m), 'Please enter a valid 10-digit mobile number.');
+    var c = check(product, !!p, 'Please tell us which product you need.');
+    if (!a || !b || !c) { (!a ? name : !b ? mobile : product).focus(); return; }
+    var text = 'NEW PRODUCT QUERY (from website)\nName: ' + n + '\nMobile: ' + m + '\nProduct needed: ' + p;
+    window.open('https://wa.me/' + NUMBER + '?text=' + encodeURIComponent(text), '_blank');
+    close();
+  });
+})();
+</script>
+<!-- ============ ADDED: PRODUCT QUERY CHAT (end) ============ -->
+
 </body>
 </html>

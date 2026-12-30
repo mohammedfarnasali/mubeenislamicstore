@@ -1,0 +1,12 @@
+[
+  {
+    "id": "TopiJanimaaz-001",
+    "name": "Noorani Qaida (Medium / Big)",
+    "category": "Prayer Mat-Cap",
+    "price": 0,
+    "image": "images/quran/photocommingsoon'.webp",
+    "description": "Noorani Qaida is a beginner's primer that teaches how to read Arabic before starting the Quran. Give your child a confident first step towards reading the Quran. Noorani Qaida builds the foundation lesson by lesson, from single Arabic letters to joined letters, vowel signs and basic Tajweed. It suits children and adults starting from the very beginning. Choose Medium or Big size and start learning today.",
+    "sizes": ["Medium", "Big"],
+    "sizePrices": {"Medium": 0, "Big": 0}
+  }
+]
